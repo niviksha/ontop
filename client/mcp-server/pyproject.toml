@@ -1,0 +1,19 @@
+[project]
+name = "ontop-mcp-server"
+version = "0.1.0"
+description = "MCP server wrapping an Ontop SPARQL endpoint"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+ontop-mcp-server = "ontop_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ontop_mcp"]
